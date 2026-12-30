@@ -9,6 +9,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip the project
         run: unzip -o GlassViewer*.zip -d src
+      - name: Fix the text overflow line
+        run: sed -i 's/TextOverflow.StartEllipsis/TextOverflow.Ellipsis/' src/GlassViewer/app/src/main/java/com/example/glassviewer/MainActivity.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -18,7 +20,7 @@ jobs:
           gradle-version: '8.9'
       - name: Build
         working-directory: src/GlassViewer
-        run: gradle assembleDebug --stacktrace
+        run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: GlassViewer-debug-apk
